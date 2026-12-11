@@ -1,18 +1,19 @@
-import { useState } from "react";
-import "./App.css"
-import Logo from "./assets/logo.png"
-import Banner from "./assets/hero.png"
-import Cima from "./assets/cima.png"
-import Baixo from "./assets/baixo.png"
-import Foto from "./assets/foto.png"
-import DiaDasMaes from "./assets/diadasmaes.png"
-import Abelha from "./assets/abelha.png"
-import PapelArroz from "./assets/papelarroz.png"
-import Revelação from "./assets/revelacao.png"
-import Xicara from "./assets/xicara.png"
-import Escrito from "./assets/escrito.png"
+import { useEffect, useState } from "react";
+import "./App.css";
+import Logo from "./assets/logo.png";
+import Banner from "./assets/hero.png";
+import Cima from "./assets/cima.png";
+import Baixo from "./assets/baixo.png";
+import Foto from "./assets/foto.png";
+import DiaDasMaes from "./assets/diadasmaes.png";
+import Abelha from "./assets/abelha.png";
+import PapelArroz from "./assets/papelarroz.png";
+import Revelacao from "./assets/revelacao.png";
+import Xicara from "./assets/xicara.png";
+import Escrito from "./assets/escrito.png";
+import Cardapio from "./Cardapio.jsx";
 
-function scrollTo(id) {
+function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
@@ -57,54 +58,132 @@ const IconWhatsapp = () => (
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.285 7.047L.787 23.462l4.522-1.448C7.06 23.31 9.459 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-2.323 0-4.48-.7-6.269-1.894l-.449-.267-3.148 1.007 1.023-3.076-.293-.477C1.614 15.578 1 13.87 1 12 1 5.925 5.925 1 12 1s11 4.925 11 11-4.925 11-11 11z" />
   </svg>
 );
-const IconStar = ({ filled }) => (
-  <svg viewBox="0 0 24 24" fill={filled ? "#E8B44C" : "none"} stroke="#E8B44C" strokeWidth="1.5" width="16" height="16">
-    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-  </svg>
-);
-const IconQuote = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M7.17 17.87c-1.2 0-2.2-.4-3-1.2-.8-.8-1.2-1.87-1.2-3.2 0-1.53.4-3 1.2-4.4.8-1.47 2.07-2.8 3.8-4l1.87 1.73c-1.13.87-2 1.73-2.6 2.6-.53.8-.87 1.53-1 2.2.2-.07.47-.1.8-.1 1.07 0 1.93.33 2.6 1 .67.67 1 1.53 1 2.6 0 1.13-.4 2.07-1.2 2.8-.73.6-1.6.97-2.27.97Zm10 0c-1.2 0-2.2-.4-3-1.2-.8-.8-1.2-1.87-1.2-3.2 0-1.53.4-3 1.2-4.4.8-1.47 2.07-2.8 3.8-4l1.87 1.73c-1.13.87-2 1.73-2.6 2.6-.53.8-.87 1.53-1 2.2.2-.07.47-.1.8-.1 1.07 0 1.93.33 2.6 1 .67.67 1 1.53 1 2.6 0 1.13-.4 2.07-1.2 2.8-.73.6-1.6.97-2.27.97Z" />
+const IconExpand = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
+    <polyline points="15 3 21 3 21 9" />
+    <polyline points="9 21 3 21 3 15" />
+    <line x1="21" y1="3" x2="14" y2="10" />
+    <line x1="3" y1="21" x2="10" y2="14" />
   </svg>
 );
 
-/* ── Dados: substitua pelos depoimentos reais dos seus clientes ── */
-const depoimentos = [
-  {
-    nome: "Melissa Fiuza",
-    texto: "Melhor bolo que já comi! Atendimento impecável e super atenciosa. Recomendo de olhos fechados.",
-    estrelas: 5,
-  },
-  {
-    nome: "Rafaela Mesquita",
-    texto: "Encomendei os doces para o meu casamento e foi a melhor decisão. Atendimento atencioso do início ao fim.",
-    estrelas: 5,
-  },
-  {
-    nome: "Carolina Neves",
-    texto: "Sabor de receita de família mesmo! Peço toda semana o brigadeiro gourmet, nunca decepciona.",
-    estrelas: 5,
-  },
-  {
-    nome: "Thays Costa",
-    texto: "Super recomendo! O bolo de noivado surpreendeu todos os convidados, tanto no visual quanto no sabor.",
-    estrelas: 5,
-  },
+const FILTROS_DESTAQUE = [
+  { id: "todos", label: "Todas" },
+  { id: "bolos", label: "Bolos" },
+  { id: "doces", label: "Doces" },
+  { id: "tematicos", label: "Temáticos" },
 ];
 
 const destaques = [
-  { img: DiaDasMaes, alt: "Bolo tema Dia das Mães" },
-  { img: PapelArroz, alt: "Bolo decorado com papel arroz" },
-  { img: Xicara, alt: "Doce em formato de xícara" },
-  { img: Abelha, alt: "Bolo tema abelhinha" },
-  { img: Revelação, alt: "Bolo de revelação" },
-  { img: Escrito, alt: "Bolo personalizado com escrita" },
+  {
+    img: DiaDasMaes,
+    alt: "Bolo tema Dia das Mães",
+    titulo: "Especial Dia das Mães",
+    categoria: "tematicos",
+    descricao: "Cobertura em chantilly com acabamento delicado para presentear.",
+  },
+  {
+    img: PapelArroz,
+    alt: "Bolo decorado com papel arroz",
+    titulo: "Papel Arroz Personalizado",
+    categoria: "bolos",
+    descricao: "Massa fofinha, recheio cremoso e tema escolhido pelo cliente.",
+  },
+  {
+    img: Xicara,
+    alt: "Doce em formato de xícara",
+    titulo: "Docinhos & Modelados",
+    categoria: "doces",
+    descricao: "Modelagem artesanal ideal para festas, chás e celebrações.",
+  },
+  {
+    img: Abelha,
+    alt: "Bolo tema abelhinha",
+    titulo: "Tema Abelhinha",
+    categoria: "tematicos",
+    descricao: "Visual encantador para mesversário e festas infantis.",
+  },
+  {
+    img: Revelacao,
+    alt: "Bolo de revelação",
+    titulo: "Chá Revelação",
+    categoria: "tematicos",
+    descricao: "Preparado com todo cuidado para tornar o momento inesquecível.",
+  },
+  {
+    img: Escrito,
+    alt: "Bolo personalizado com escrita",
+    titulo: "Frases & Dedicatórias",
+    categoria: "bolos",
+    descricao: "Escrita personalizada no topo para celebrar datas especiais.",
+  },
 ];
 
-function App(){
+const rotulos = {
+  inicio: "Início",
+  sobre: "Sobre",
+  destaque: "Destaque",
+  conviteCardapio: "Cardápio",
+  contato: "Contato",
+};
+
+function App() {
+  const [abaAtiva, setAbaAtiva] = useState("inicio");
+  const [filtroDestaque, setFiltroDestaque] = useState("todos");
+  const [fotoAbertaIdx, setFotoAbertaIdx] = useState(null);
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [mensagem, setMensagem] = useState("");
+
+  const fotosFiltradas =
+    filtroDestaque === "todos"
+      ? destaques
+      : destaques.filter((item) => item.categoria === filtroDestaque);
+
+  const fotoAtual =
+    fotoAbertaIdx !== null && fotosFiltradas[fotoAbertaIdx]
+      ? fotosFiltradas[fotoAbertaIdx]
+      : null;
+
+  useEffect(() => {
+    if (fotoAbertaIdx === null) return;
+
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setFotoAbertaIdx(null);
+      } else if (e.key === "ArrowRight") {
+        setFotoAbertaIdx((prev) =>
+          prev === null ? null : (prev + 1) % fotosFiltradas.length
+        );
+      } else if (e.key === "ArrowLeft") {
+        setFotoAbertaIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + fotosFiltradas.length) % fotosFiltradas.length
+        );
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [fotoAbertaIdx, fotosFiltradas.length]);
+
+  function navegarSecao(secaoId) {
+    setFotoAbertaIdx(null);
+
+    if (secaoId === "cardapio") {
+      setAbaAtiva("cardapio");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (abaAtiva !== "inicio") {
+      setAbaAtiva("inicio");
+      setTimeout(() => scrollToSection(secaoId), 60);
+    } else {
+      scrollToSection(secaoId);
+    }
+  }
 
   function handleEnviar(e) {
     e.preventDefault();
@@ -114,185 +193,370 @@ function App(){
     window.open(`https://wa.me/5511952752921?text=${texto}`, "_blank");
   }
 
-  return(
+  return (
     <main>
-      <header>
-        <img src={Logo} alt="" />
-        <p onClick={() => scrollTo("inicio")} style={{ cursor: "pointer" }}>Início</p>
-        <p onClick={() => scrollTo("sobre")} style={{ cursor: "pointer" }}>Sobre</p>
-        <p onClick={() => scrollTo("destaque")} style={{ cursor: "pointer" }}>Destaque</p>
-        <p onClick={() => scrollTo("depoimentos")} style={{ cursor: "pointer" }}>Depoimentos</p>
-        <button className="fazer" onClick={() => scrollTo("contato")}>Fazer pedido</button>
+      <header className="nav-fixa">
+        <img
+          src={Logo}
+          alt="Tia Nane Confeitaria"
+          onClick={() => navegarSecao("inicio")}
+          style={{ cursor: "pointer" }}
+        />
+        <p onClick={() => navegarSecao("inicio")} className="nav-item">
+          Início
+        </p>
+        <p onClick={() => navegarSecao("sobre")} className="nav-item">
+          Sobre
+        </p>
+        <p onClick={() => navegarSecao("destaque")} className="nav-item">
+          Destaque
+        </p>
+        <p
+          onClick={() => navegarSecao("cardapio")}
+          className={`nav-item ${
+            abaAtiva === "cardapio" ? "nav-item-ativa" : ""
+          }`}
+        >
+          Cardápio
+        </p>
+        <p onClick={() => navegarSecao("contato")} className="nav-item">
+          Contato
+        </p>
+        <button className="fazer" onClick={() => navegarSecao("cardapio")}>
+          Fazer pedido
+        </button>
       </header>
 
-      <section id="inicio" className="hero">
-        <div className="s1">
-          <h2>
-            <span>Cada bolo conta uma história. </span>
-            Doces feitos com carinho, ingredientes selecionados e o sabor afetivo de receitas de família.
-          </h2>
-        </div>
-        <div className="s2">
-          <img src={Banner} alt="" />
-        </div>
-      </section>
-
-      <section id="sobre" className="sobre">
-        <img src={Cima} alt="" />
-        <h1>Nossa história</h1>
-        <div className="sobre-div">
-          <img src={Foto} alt="" />
-          <p>
-            A Tia Nane Confeitaria nasceu na cozinha de casa, do desejo de transformar momentos comuns em memórias doces. <br /><br />
-            Hoje atendemos festas, casamentos e encomendas especiais. Sempre com o capricho de quem coloca o coração em cada detalhe.
-          </p>
-        </div>
-        <img src={Baixo} alt="" />
-      </section>
-
-      <section id="destaque" className="destaque-container">
-        <h1>Em destaque</h1>
-        <p>Nossas principais criações</p>
-        <div className="instagram-grid">
-          {destaques.map((item, i) => (
-            <a
-              key={i}
-              className="instagram-grid-item"
-              href="https://instagram.com/tianane_confeitaria"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src={item.img} alt={item.alt} />
-              <span className="instagram-grid-overlay">
-                <IconCamera />
-              </span>
-            </a>
-          ))}
-        </div>
-        <p className="veja">
-          Veja mais criações como essas em nosso instagram<br /><br />
-          <a
-            href="https://instagram.com/tianane_confeitaria"
-            target="_blank"
-            rel="noreferrer"
-            className="veja-link"
-          >
-            @tianane_confeitaria
-          </a>
-        </p>
-      </section>
-
-      <section id="depoimentos" className="depoimentos-container">
-        <h1>Depoimentos</h1>
-        <p className="dep-subtitulo">O que nossos clientes dizem</p>
-        <div className="depoimentos-grid">
-          {depoimentos.map((dep, i) => (
-            <div className="dep-card" key={i}>
-              <span className="dep-quote"><IconQuote /></span>
-              <div className="dep-estrelas">
-                {Array.from({ length: 5 }).map((_, j) => (
-                  <IconStar key={j} filled={j < dep.estrelas} />
-                ))}
-              </div>
-              <p className="dep-texto">“{dep.texto}”</p>
-              <p className="dep-nome">{dep.nome}</p>
-            </div>
-          ))}
-        </div>
-        <p className="carrossel-dica">← arraste para o lado para ver mais →</p>
-      </section>
-
-      <section id="contato" className="contato-container">
-        <div className="contato-inner">
-          <div className="contato-info">
-            <h1 className="contato-titulo">Faça sua encomenda</h1>
-            <div className="info-item">
-              <span className="info-icon"><IconPin /></span>
-              <div>
-                <p className="info-label">Localização</p>
-                <p className="info-valor">ZS · São Paulo</p>
+      {abaAtiva === "cardapio" ? (
+        <Cardapio onVoltarInicio={() => navegarSecao("inicio")} />
+      ) : (
+        <>
+          <section id="inicio" className="hero">
+            <div className="s1">
+              <p className="hero-eyebrow">Tia Nane Confeitaria</p>
+              <h2>
+                <span>Cada bolo conta uma história. </span>
+                Doces feitos com carinho, ingredientes selecionados e o sabor
+                afetivo de receitas de família.
+              </h2>
+              <div className="hero-cta">
+                <button
+                  type="button"
+                  className="btn-primario"
+                  onClick={() => navegarSecao("cardapio")}
+                >
+                  Ver cardápio
+                </button>
+                <button
+                  type="button"
+                  className="btn-secundario"
+                  onClick={() => navegarSecao("contato")}
+                >
+                  Encomendar
+                </button>
               </div>
             </div>
-            <div className="info-item">
-              <span className="info-icon"><IconPhone /></span>
-              <div>
-                <p className="info-label">Whatsapp</p>
-                <p className="info-valor">11-95275-2921</p>
-              </div>
+            <div className="s2">
+              <img src={Banner} alt="" />
             </div>
-            <div className="info-item">
-              <span className="info-icon"><IconCamera /></span>
-              <div>
-                <p className="info-label">Instagram</p>
-                <p className="info-valor">
-                  <a className="info-link" href="https://instagram.com/tianane_confeitaria" target="_blank" rel="noreferrer">
-                    @tianane_confeitaria
-                  </a>
+          </section>
+
+          <section id="sobre" className="sobre">
+            <img src={Cima} alt="" />
+            <h1>Nossa história</h1>
+            <div className="sobre-div">
+              <img src={Foto} alt="" />
+              <p>
+                A Tia Nane Confeitaria nasceu na cozinha de casa, do desejo de
+                transformar momentos comuns em memórias doces. <br />
+                <br />
+                Hoje atendemos festas, casamentos e encomendas especiais. Sempre
+                com o capricho de quem coloca o coração em cada detalhe.
+              </p>
+            </div>
+            <img src={Baixo} alt="" />
+          </section>
+
+          {/* Galeria em destaque bonita e interativa */}
+          <section id="destaque" className="destaque-container">
+            <h1>Em destaque</h1>
+            <p className="destaque-subtitulo">
+              Clique em uma foto para ampliar ou filtre por categoria
+            </p>
+
+            <div className="galeria-filtros" role="tablist">
+              {FILTROS_DESTAQUE.map((filtro) => (
+                <button
+                  key={filtro.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={filtroDestaque === filtro.id}
+                  className={`galeria-filtro-btn ${
+                    filtroDestaque === filtro.id ? "ativo" : ""
+                  }`}
+                  onClick={() => {
+                    setFiltroDestaque(filtro.id);
+                    setFotoAbertaIdx(null);
+                  }}
+                >
+                  {filtro.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="instagram-grid">
+              {fotosFiltradas.map((item, i) => (
+                <button
+                  key={item.titulo}
+                  type="button"
+                  className="instagram-grid-item"
+                  onClick={() => setFotoAbertaIdx(i)}
+                >
+                  <img src={item.img} alt={item.alt} />
+                  <span className="instagram-grid-overlay">
+                    <span className="galeria-expand-icon">
+                      <IconExpand />
+                    </span>
+                    <strong className="galeria-card-titulo">{item.titulo}</strong>
+                    <small className="galeria-card-desc">{item.descricao}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <p className="veja">
+              Veja mais criações como essas em nosso instagram
+              <br />
+              <br />
+              <a
+                href="https://instagram.com/tianane_confeitaria"
+                target="_blank"
+                rel="noreferrer"
+                className="veja-link"
+              >
+                @tianane_confeitaria
+              </a>
+            </p>
+          </section>
+
+          {/* Seção convidando a ver o cardápio */}
+          <section id="conviteCardapio" className="convite-cardapio-banner">
+            <div className="convite-cardapio-inner">
+              <div className="convite-cardapio-texto">
+                <p className="convite-eyebrow">Cardápio completo</p>
+                <h2>Pronto para escolher os sabores da sua encomenda?</h2>
+                <p>
+                  Confira todos os bolos de massa de chocolate e massa branca por
+                  quilo, docinhos por cento e doces finos, com fotos e carrinho
+                  para montar seu pedido.
                 </p>
               </div>
-            </div>
-            <div className="info-item">
-              <span className="info-icon"><IconClock /></span>
-              <div>
-                <p className="info-label">Atendimento</p>
-                <p className="info-valor">Seg – Sáb, 08h às 18h</p>
+              <div className="convite-cardapio-acao">
+                <button
+                  type="button"
+                  className="btn-primario"
+                  onClick={() => navegarSecao("cardapio")}
+                >
+                  Abrir aba do cardápio
+                </button>
               </div>
             </div>
-            <a
-              href="https://wa.me/5511952752921"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-whatsapp"
+          </section>
+
+          <section id="contato" className="contato-container">
+            <div className="contato-inner">
+              <div className="contato-info">
+                <h1 className="contato-titulo">Faça sua encomenda</h1>
+                <div className="info-item">
+                  <span className="info-icon">
+                    <IconPin />
+                  </span>
+                  <div>
+                    <p className="info-label">Localização</p>
+                    <p className="info-valor">ZS · São Paulo</p>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <span className="info-icon">
+                    <IconPhone />
+                  </span>
+                  <div>
+                    <p className="info-label">Whatsapp</p>
+                    <p className="info-valor">11-95275-2921</p>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <span className="info-icon">
+                    <IconCamera />
+                  </span>
+                  <div>
+                    <p className="info-label">Instagram</p>
+                    <p className="info-valor">
+                      <a
+                        className="info-link"
+                        href="https://instagram.com/tianane_confeitaria"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        @tianane_confeitaria
+                      </a>
+                    </p>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <span className="info-icon">
+                    <IconClock />
+                  </span>
+                  <div>
+                    <p className="info-label">Atendimento</p>
+                    <p className="info-valor">Seg – Sáb, 08h às 18h</p>
+                  </div>
+                </div>
+                <a
+                  href="https://wa.me/5511952752921"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-whatsapp"
+                >
+                  <IconWhatsapp /> Chamar no WhatsApp
+                </a>
+              </div>
+              <div className="contato-form">
+                <h2 className="form-titulo">Envie uma mensagem</h2>
+                <form onSubmit={handleEnviar} className="form">
+                  <div className="form-group">
+                    <label>Nome</label>
+                    <div className="input-wrap">
+                      <IconUser />
+                      <input
+                        type="text"
+                        placeholder="Seu nome"
+                        value={nome}
+                        onChange={(e) => setNome(e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label>Whatsapp</label>
+                    <div className="input-wrap">
+                      <IconPhone />
+                      <input
+                        type="tel"
+                        placeholder="(11) 9 0000-0000"
+                        value={whatsapp}
+                        onChange={(e) => setWhatsapp(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label>Mensagem</label>
+                    <div className="input-wrap input-wrap-textarea">
+                      <IconMessage />
+                      <textarea
+                        rows={5}
+                        placeholder="Conte sobre seu pedido, tema, data..."
+                        value={mensagem}
+                        onChange={(e) => setMensagem(e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+                  <button type="submit" className="btn-enviar">
+                    Enviar mensagem
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* Lightbox interativo das fotos em destaque */}
+      {fotoAtual && (
+        <div
+          className="lightbox-overlay"
+          onClick={() => setFotoAbertaIdx(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={fotoAtual.titulo}
+        >
+          <div
+            className="lightbox-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="lightbox-fechar"
+              onClick={() => setFotoAbertaIdx(null)}
+              aria-label="Fechar foto"
             >
-              <IconWhatsapp /> Chamar no WhatsApp
-            </a>
-          </div>
-          <div className="contato-form">
-            <h2 className="form-titulo">Envie uma mensagem</h2>
-            <form onSubmit={handleEnviar} className="form">
-              <div className="form-group">
-                <label>Nome</label>
-                <div className="input-wrap">
-                  <IconUser />
-                  <input
-                    type="text"
-                    placeholder="Seu nome"
-                    value={nome}
-                    onChange={(e) => setNome(e.target.value)}
-                    required
-                  />
-                </div>
+              ✕
+            </button>
+
+            <div className="lightbox-midia">
+              {fotosFiltradas.length > 1 && (
+                <button
+                  type="button"
+                  className="lightbox-nav prev"
+                  onClick={() =>
+                    setFotoAbertaIdx(
+                      (prev) =>
+                        (prev - 1 + fotosFiltradas.length) %
+                        fotosFiltradas.length
+                    )
+                  }
+                  aria-label="Foto anterior"
+                >
+                  ‹
+                </button>
+              )}
+
+              <img src={fotoAtual.img} alt={fotoAtual.alt} />
+
+              {fotosFiltradas.length > 1 && (
+                <button
+                  type="button"
+                  className="lightbox-nav next"
+                  onClick={() =>
+                    setFotoAbertaIdx(
+                      (prev) => (prev + 1) % fotosFiltradas.length
+                    )
+                  }
+                  aria-label="Próxima foto"
+                >
+                  ›
+                </button>
+              )}
+            </div>
+
+            <div className="lightbox-info">
+              <div>
+                <h3>{fotoAtual.titulo}</h3>
+                <p>{fotoAtual.descricao}</p>
               </div>
-              <div className="form-group">
-                <label>Whatsapp</label>
-                <div className="input-wrap">
-                  <IconPhone />
-                  <input
-                    type="tel"
-                    placeholder="(11) 9 0000-0000"
-                    value={whatsapp}
-                    onChange={(e) => setWhatsapp(e.target.value)}
-                  />
-                </div>
+
+              <div className="lightbox-acoes">
+                <button
+                  type="button"
+                  className="btn-primario"
+                  onClick={() => navegarSecao("cardapio")}
+                >
+                  Ver cardápio
+                </button>
+                <a
+                  href="https://instagram.com/tianane_confeitaria"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secundario"
+                >
+                  Instagram
+                </a>
               </div>
-              <div className="form-group">
-                <label>Mensagem</label>
-                <div className="input-wrap input-wrap-textarea">
-                  <IconMessage />
-                  <textarea
-                    rows={5}
-                    placeholder="Conte sobre seu pedido, tema, data..."
-                    value={mensagem}
-                    onChange={(e) => setMensagem(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
-              <button type="submit" className="btn-enviar">Enviar mensagem</button>
-            </form>
+            </div>
           </div>
         </div>
-      </section>
+      )}
 
       <footer className="footer">
         <div className="footer-inner">
@@ -302,22 +566,30 @@ function App(){
           </div>
           <div className="footer-links">
             <p className="footer-titulo-col">Navegação</p>
-            {["inicio", "sobre", "destaque", "depoimentos", "contato"].map((id) => (
+            {Object.entries(rotulos).map(([id, rotulo]) => (
               <p
                 key={id}
-                onClick={() => scrollTo(id)}
+                onClick={() => navegarSecao(id)}
                 className="footer-link"
               >
-                {id.charAt(0).toUpperCase() + id.slice(1)}
+                {rotulo}
               </p>
             ))}
           </div>
           <div className="footer-contato">
             <p className="footer-titulo-col">Contato</p>
-            <p><IconPhone /> 11-95275-2921</p>
-            <p><IconCamera /> @tianane_confeitaria</p>
-            <p><IconPin /> ZS · São Paulo</p>
-            <p><IconClock /> Seg – Sáb, 08h às 18h</p>
+            <p>
+              <IconPhone /> 11-95275-2921
+            </p>
+            <p>
+              <IconCamera /> @tianane_confeitaria
+            </p>
+            <p>
+              <IconPin /> ZS · São Paulo
+            </p>
+            <p>
+              <IconClock /> Seg – Sáb, 08h às 18h
+            </p>
           </div>
         </div>
         <div className="footer-bottom">
@@ -335,6 +607,7 @@ function App(){
         <IconWhatsapp />
       </a>
     </main>
-  )
+  );
 }
-export default App
+
+export default App;
