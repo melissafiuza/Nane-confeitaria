@@ -1,0 +1,148 @@
+.galeria {
+  width: 100%;
+  background-color: var(--rosa-claro);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 24px;
+}
+
+.galeria-mosaico {
+  width: 100%;
+  max-width: var(--max-w);
+  columns: 4 220px;
+  column-gap: 16px;
+  margin-bottom: 20px;
+}
+
+.galeria-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #fff;
+  break-inside: avoid;
+  box-shadow: 0 6px 22px rgba(104, 61, 37, 0.1);
+}
+
+.galeria-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s ease;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.05);
+}
+
+.galeria-insta {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.galeria-insta a {
+  color: var(--rosa);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.galeria-insta a:hover {
+  text-decoration: underline;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(40, 20, 10, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 64px;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.lightbox-fechar,
+.lightbox-seta {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.lightbox-fechar:hover,
+.lightbox-seta:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-fechar {
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+.lightbox-seta {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-esq {
+  left: 12px;
+}
+
+.lightbox-dir {
+  right: 12px;
+}
+
+@media (max-width: 600px) {
+  .galeria {
+    padding: 56px 14px;
+  }
+
+  .galeria-mosaico {
+    columns: 2 140px;
+    column-gap: 10px;
+  }
+
+  .galeria-item {
+    margin-bottom: 10px;
+    border-radius: 14px;
+  }
+
+  .lightbox {
+    padding: 64px 12px 88px;
+  }
+
+  .lightbox-seta {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .lightbox-esq {
+    left: calc(50% - 56px);
+  }
+
+  .lightbox-dir {
+    right: calc(50% - 56px);
+  }
+}
